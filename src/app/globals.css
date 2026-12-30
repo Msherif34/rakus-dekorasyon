@@ -164,9 +164,19 @@ html:has(.sahne) { scroll-padding-top: calc(4.5rem + 45svh + 1rem); }
 .sss .arti { transition: transform 0.4s var(--ease-yumusak); }
 .sss[open] .arti { transform: rotate(45deg); }
 
+.nabiz { animation: nabiz 2.6s ease-out infinite; }
 @keyframes nabiz { from { transform: scale(0.6); opacity: 0.7; } to { transform: scale(2.4); opacity: 0; } }
 
+/* ---------- Hareketi azalt ----------
+   Android'de pil tasarrufu da bu ayarı açar; site ölü görünmesin diye her şey kapatılmaz.
+   Kural: YER DEĞİŞTİREN hareket yok (translate, scale, rotate, yumuşak kaydırma, sonsuz döngü).
+   Opaklık, renk, ışık, çizgi çizimi ve yükseklik geçişleri çalışır.
+   Yeni bir transform geçişi ya da sonsuz animasyon eklenirse burada kapatılır. JS karşılığı: useAzHareket (lib/kancalar.ts). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after, .sss::details-content { animation: none !important; transition-duration: 0.01ms !important; }
+  .dugme { transition-property: background-color, color, border-color, box-shadow; }
+  .surgu::-webkit-slider-thumb { transition: none; }
+  .sss .arti { transition: none; }
+  .transition-transform { transition-property: opacity; } /* LED çizgileri uzamaz, yerinde yanar */
+  .nabiz { animation: none; }
 }

@@ -78,7 +78,7 @@ export function sahneKur(kap: HTMLElement, etiketler: HTMLElement[], sec: { azHa
   let etiketSayisi = 3;
 
   const kontrol = new OrbitControls(kamera, tuval);
-  kontrol.enableDamping = !sec.azHareket;
+  kontrol.enableDamping = !sec.azHareket; // hareketi azalt: bırakınca model kendiliğinden dönmeyi sürdürmez
   kontrol.enablePan = false;
   kontrol.minAzimuthAngle = -1.25; kontrol.maxAzimuthAngle = 1.25;
   kontrol.minPolarAngle = 0.55; kontrol.maxPolarAngle = 1.54;
@@ -215,7 +215,7 @@ export function sahneKur(kap: HTMLElement, etiketler: HTMLElement[], sec: { azHa
     const dt = Math.min(50, t - son || 16);
     son = t;
     if (acilma !== hedef) {
-      const adim = sec.azHareket ? 1 : dt / 850;
+      const adim = dt / 850;
       acilma = hedef > acilma ? Math.min(hedef, acilma + adim) : Math.max(hedef, acilma - adim);
       yerlestir();
     }

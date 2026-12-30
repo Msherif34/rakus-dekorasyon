@@ -36,7 +36,7 @@ export function Hizmetler() {
                   <span className="mt-1.5 inline-flex items-center gap-2 font-semibold text-isik">Teklif al<Ikon ad="ok" className="size-5" /></span>
                 </span>
                 {/* LED: seçili levhanın altında yanar */}
-                <span aria-hidden className={`led-cizgi absolute inset-x-0 bottom-0 hidden h-[3px] origin-left transition-transform duration-700 ease-yumusak lg:[@media(hover:hover)]:block ${i === acik ? "" : "scale-x-0"}`} />
+                <span aria-hidden className={`led-cizgi absolute inset-x-0 bottom-0 hidden h-[3px] origin-left transition-transform duration-700 ease-yumusak lg:[@media(hover:hover)]:block ${i === acik ? "" : "scale-x-0 motion-reduce:scale-x-100 motion-reduce:opacity-0"}`} />
               </a>
             </li>
           ))}

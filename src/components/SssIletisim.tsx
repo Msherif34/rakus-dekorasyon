@@ -57,7 +57,7 @@ export function Iletisim() {
             <path d="M430 0q-30 130 60 210t110 170H600V0z" fill="#2b1c12" />
             <g stroke="#54392a" fill="none"><path strokeWidth="20" d="M-10 250Q180 210 300 235T610 150M210-10Q240 160 180 390" /><path strokeWidth="9" d="M-10 90L230 120 430 60M70-10L90 390M330-10L300 235 340 390M0 330L340 320 600 300M420 60L450 390" /></g>
           </svg>
-          <span aria-hidden className="absolute left-1/2 top-[44%] size-5 -translate-1/2"><i className="absolute inset-0 rounded-full bg-isik [animation:nabiz_2.6s_ease-out_infinite]" /><i className="absolute inset-0 rounded-full border-4 border-gece bg-isik" /></span>
+          <span aria-hidden className="absolute left-1/2 top-[44%] size-5 -translate-1/2"><i className="absolute inset-0 rounded-full bg-isik nabiz" /><i className="absolute inset-0 rounded-full border-4 border-gece bg-isik" /></span>
           <p className="absolute left-5 top-5 rounded-[8px] bg-gece px-3 py-1.5 text-sm">Temsili harita</p>
           <a href={HARITA} target="_blank" rel="noopener" className="dugme absolute bottom-6 left-5"><Ikon ad="yer" />Yol tarifi al</a>
         </div>

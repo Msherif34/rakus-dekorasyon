@@ -14,13 +14,15 @@ const SURE = [1300, 1300, 1300, 1500, 2600, 2200, 2800];
 
 function Telefon() {
   const ref = useRef<HTMLDivElement>(null), gorunur = useInView(ref, { amount: 0.4 }), az = useAzHareket();
-  const [kare, setKare] = useState(0), [dur, setDur] = useState(false);
-  const k = az ? 4 : kare;
+  const [kare, setKare] = useState(0), [secim, setSecim] = useState<boolean | null>(null);
+  // Hareketi azalt: döngü kendiliğinden başlamaz, montaj onayı karesinde durur; isteyen düğmeyle oynatır.
+  const dur = secim ?? az, k = az && secim === null ? 4 : kare;
+  const gizli = az ? { opacity: 0 } : { y: "110%" }, yerinde = az ? { opacity: 1 } : { y: 0 };
   useEffect(() => {
-    if (!gorunur || dur || az) return;
+    if (!gorunur || dur) return;
     const t = setTimeout(() => setKare((n) => (n + 1) % SURE.length), SURE[kare]);
     return () => clearTimeout(t);
-  }, [kare, gorunur, dur, az]);
+  }, [kare, gorunur, dur]);
   const asama = k <= 4 ? k : k === 5 ? 4 : 6;
   return (
     <div ref={ref} className="mx-auto w-full max-w-[19.5rem]">
@@ -49,7 +51,7 @@ function Telefon() {
           </div>
           <AnimatePresence mode="wait">
             {(k === 4 || k === 5) && (
-              <motion.div key="montaj" initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.6, ease: YUMUSAK }} className="absolute inset-x-2.5 bottom-2.5 rounded-[1.4rem] bg-ceviz p-4">
+              <motion.div key="montaj" initial={gizli} animate={yerinde} exit={gizli} transition={{ duration: 0.6, ease: YUMUSAK }} className="absolute inset-x-2.5 bottom-2.5 rounded-[1.4rem] bg-ceviz p-4">
                 <p className="font-semibold">Montaj: 5 Ocak Salı</p>
                 <motion.div className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-lg font-semibold text-gece" initial={false} animate={{ backgroundColor: k === 5 ? "#ffe0ad" : "#ffb454", scale: k === 5 ? [1, 0.94, 1] : 1 }} transition={{ duration: 0.4 }}>
                   {k === 5 ? <><Ikon ad="tik" className="size-5" />Tarih onaylandı</> : "Tarihi onayla"}
@@ -58,14 +60,14 @@ function Telefon() {
               </motion.div>
             )}
             {k === 6 && (
-              <motion.div key="teslim" initial={{ y: "110%" }} animate={{ y: 0 }} exit={{ y: "110%" }} transition={{ duration: 0.6, ease: YUMUSAK }} className="absolute inset-x-2.5 bottom-2.5 rounded-[1.4rem] bg-ceviz p-4">
+              <motion.div key="teslim" initial={gizli} animate={yerinde} exit={gizli} transition={{ duration: 0.6, ease: YUMUSAK }} className="absolute inset-x-2.5 bottom-2.5 rounded-[1.4rem] bg-ceviz p-4">
                 <p className="font-semibold text-isik">Teslim edildi</p><p className="mt-1 text-[0.9375rem]">Gardırobunuz yerinde. İyi günlerde kullanın.</p>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
-      {!az && <button type="button" onClick={() => setDur(!dur)} className="mx-auto mt-4 flex min-h-11 items-center gap-2 px-3 text-[0.9375rem] font-medium"><Ikon ad={dur ? "oynat" : "duraklat"} className="size-5" />{dur ? "Animasyonu oynat" : "Animasyonu duraklat"}</button>}
+      <button type="button" onClick={() => { setKare(k); setSecim(!dur); }} className="mx-auto mt-4 flex min-h-11 items-center gap-2 px-3 text-[0.9375rem] font-medium"><Ikon ad={dur ? "oynat" : "duraklat"} className="size-5" />{dur ? "Animasyonu oynat" : "Animasyonu duraklat"}</button>
     </div>
   );
 }

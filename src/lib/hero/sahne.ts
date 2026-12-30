@@ -73,6 +73,7 @@ function isikCizgisi(kes: { value: number }) {
 type Secim = {
   /** Çizim yüzeyi bütün hero'dur; dolap, kadraj kutusunun içine düşer. */
   kap: HTMLElement; kadraj: HTMLElement; etiketler: HTMLElement[];
+  /** Yer değiştiren hareket yok: imleç ve eğimle kamera bakışı kapanır. Tek seferlik açılış ve ölçü geçişi yine oynar. */
   azHareket: boolean; en: number; boy: number;
   kayip: (k: boolean) => void;
 };
@@ -98,7 +99,7 @@ export async function heroKur({ kap, kadraj, etiketler, azHareket, en: en0, boy:
   const lambalar = Array.from({ length: sade ? 1 : 2 }, () => new PointLight("#ffb866", 0, 1.9, 1.6));
   sahne.add(...lambalar);
 
-  const kes = { value: azHareket ? 9 : -1 }, doku = damarDokusu(), damar = { value: renk.damar };
+  const kes = { value: -1 }, doku = damarDokusu(), damar = { value: renk.damar };
   const kutuG = new BoxGeometry(1, 1, 1), silindirG = new CylinderGeometry(0.5, 0.5, 1, 14);
   const ahsap = panelMalzemesi(doku, damar, kes), metal = new MeshStandardMaterial({ color: renk.kulp, metalness: 0.2, roughness: 0.4 });
   ahsap.roughness = 0.5;
@@ -109,7 +110,7 @@ export async function heroKur({ kap, kadraj, etiketler, azHareket, en: en0, boy:
 
   let s: Sonuc = heroDolabi(en0, boy0), acik = acikBolme(s);
   const olcu = { en: en0, boy: boy0 }, hedefOlcu = { ...olcu }, bakis = { x: 0, y: 0 }, hedefBakis = { x: 0, y: 0 };
-  let acilma = azHareket ? 1 : 0, gecen = azHareket ? 99 : 0, parla = 0, led = azHareket ? 1 : 0;
+  let acilma = 0, gecen = 0, parla = 0, led = 0;
   let kare = 0, son = 0, gorunur = true, bitti = false, kayipti = false, basladi = false, w = 0, h = 0;
 
   const mt = new Matrix4(), don = new Matrix4(), q = new Quaternion(), v = new Vector3(), o = new Vector3(), Y = new Vector3(0, 1, 0), c = new Color();
@@ -193,10 +194,10 @@ export async function heroKur({ kap, kadraj, etiketler, azHareket, en: en0, boy:
     const a = yumusat((g - 1.9) / 1.4);
     if (a !== acilma) { acilma = a; yerlestir(); }
 
-    const e = azHareket ? 1 : 1 - Math.exp(-dt / 0.09);
+    const e = 1 - Math.exp(-dt / 0.09);
     if (olcu.en !== hedefOlcu.en || olcu.boy !== hedefOlcu.boy) {
       for (const k of ["en", "boy"] as const) { const f = hedefOlcu[k] - olcu[k]; olcu[k] = Math.abs(f) < 0.6 ? hedefOlcu[k] : olcu[k] + f * e; }
-      if (!azHareket) parla = 1;
+      parla = 1;
       kur();
       suruyor = true;
     } else if (parla > 0) { parla = Math.max(0, parla - dt / 0.9); suruyor = true; }

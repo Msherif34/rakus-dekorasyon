@@ -40,7 +40,7 @@ export function Hero({ cizgi, ilk, etiketYeri }: { cizgi: ReactNode; ilk: { en: 
         if (bitti) { sh.birak(); return; }
         sahne.current = sh;
         // Işık çizgileri tamamlanmadan ahşap başlamasın
-        bekle = window.setTimeout(() => { sh.olcu(sonOlcu.current.en, sonOlcu.current.boy); sh.basla(); setDurum("hazir"); }, az ? 0 : Math.max(0, CIZGI_SURESI - performance.now()));
+        bekle = window.setTimeout(() => { sh.olcu(sonOlcu.current.en, sonOlcu.current.boy); sh.basla(); setDurum("hazir"); }, Math.max(0, CIZGI_SURESI - performance.now()));
       } catch { if (!bitti) setDurum("yok"); } // WebGL yok ya da dosya indirilemedi
     };
     const basla = () => { if ("requestIdleCallback" in window) bos = requestIdleCallback(() => void yukle(), { timeout: 1500 }); else bekle = setTimeout(yukle, 300) as unknown as number; };

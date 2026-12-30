@@ -18,5 +18,6 @@ export function Kabuk({ children }: { children: ReactNode }) {
     });
     return () => { bitti = true; birak(); };
   }, [az, fare]);
+  // "user": hareketi azalt açıkken Motion transform ve yerleşim hareketini anında bitirir, opaklık ve renk yine canlanır.
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { useEffect, useState } from "react";
 import { RAKUS, WA_GENEL } from "@/config";
 import { YUMUSAK } from "@/lib/hareket";
+import { useAzHareket } from "@/lib/kancalar";
 import { Ikon } from "./Ikon";
 import { Pencere } from "./Pencere";
 
@@ -26,7 +27,7 @@ export function Marka({ className = "" }: { className?: string }) {
 }
 
 export function UstMenu({ sayfa = "ana" }: { sayfa?: "ana" | "takip" | "tasarla" | "yok" }) {
-  const [indi, setIndi] = useState(false), [acik, setAcik] = useState(false);
+  const [indi, setIndi] = useState(false), [acik, setAcik] = useState(false), az = useAzHareket();
   const { scrollY, scrollYProgress } = useScroll();
   const serit = useSpring(scrollYProgress, { stiffness: 160, damping: 30 });
   useMotionValueEvent(scrollY, "change", (y) => setIndi(y > 24));
@@ -50,7 +51,7 @@ export function UstMenu({ sayfa = "ana" }: { sayfa?: "ana" | "takip" | "tasarla"
             return (
               <Link key={b.ad} href={yol(b.yol)} aria-current={burada ? "page" : undefined} className="group relative flex min-h-11 items-center font-medium">
                 {b.ad}
-                <span aria-hidden className={`absolute inset-x-0 bottom-1.5 h-0.5 origin-left bg-amber transition-transform duration-500 ease-yumusak group-hover:scale-x-100 ${burada ? "" : "scale-x-0"}`} />
+                <span aria-hidden className={`absolute inset-x-0 bottom-1.5 h-0.5 origin-left bg-amber transition-transform duration-500 ease-yumusak group-hover:scale-x-100 ${burada ? "" : "scale-x-0 motion-reduce:scale-x-100 motion-reduce:opacity-0 motion-reduce:group-hover:opacity-100"}`} />
               </Link>
             );
           })}
@@ -65,10 +66,10 @@ export function UstMenu({ sayfa = "ana" }: { sayfa?: "ana" | "takip" | "tasarla"
       <AnimatePresence>
         {acik && (
           <Pencere key="menu" etiket="Menü" kapat={() => setAcik(false)} className="text-krem">
-            {/* Çıtalar tek tek inip duvarı kaplar */}
+            {/* Çıtalar tek tek inip duvarı kaplar (hareketi azalt: yerinde belirir) */}
             <div aria-hidden className="absolute inset-0 flex">
               {Array.from({ length: 8 }, (_, i) => (
-                <motion.i key={i} className="-mr-px flex-1 origin-top border-r border-gece bg-kahve" initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} exit={{ scaleY: 0 }} transition={{ duration: 0.5, delay: i * 0.035, ease: YUMUSAK }} />
+                <motion.i key={i} className="-mr-px flex-1 origin-top border-r border-gece bg-kahve" initial={az ? { opacity: 0 } : { scaleY: 0 }} animate={az ? { opacity: 1 } : { scaleY: 1 }} exit={az ? { opacity: 0 } : { scaleY: 0 }} transition={{ duration: 0.5, delay: i * 0.035, ease: YUMUSAK }} />
               ))}
             </div>
             <motion.div className="relative flex h-full flex-col overflow-y-auto" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.2 } }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>

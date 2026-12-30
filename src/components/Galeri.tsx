@@ -6,6 +6,7 @@ import { RAKUS } from "@/config";
 import { teklifDoldur } from "@/lib/teklif";
 import { ISLER, KATEGORILER, type Is, type Kategori } from "@/lib/veri";
 import { YUMUSAK } from "@/lib/hareket";
+import { useAzHareket } from "@/lib/kancalar";
 import { Ikon } from "./Ikon";
 import { Pencere } from "./Pencere";
 
@@ -13,7 +14,8 @@ const katAdi = (k: Kategori) => KATEGORILER.find((x) => x.id === k)?.ad ?? "";
 const katHizmeti = (k: Kategori) => { const c = KATEGORILER.find((x) => x.id === k); return c && "hizmet" in c ? c.hizmet : undefined; };
 
 function Isik({ liste, sira, git, kapat }: { liste: Is[]; sira: number; git: (n: number) => void; kapat: () => void }) {
-  const [yon, setYon] = useState(1);
+  const [yon, setYon] = useState(1), az = useAzHareket();
+  const yanda = (x: number) => (az ? { opacity: 0 } : { opacity: 0, x, scale: 0.97 });
   const is = liste[sira], cok = liste.length > 1;
   const kaydir = (d: number) => { if (!cok) return; setYon(d); git((sira + d + liste.length) % liste.length); };
   return (
@@ -31,7 +33,7 @@ function Isik({ liste, sira, git, kapat }: { liste: Is[]; sira: number; git: (n:
           <AnimatePresence initial={false} custom={yon} mode="popLayout">
             <motion.div
               key={is.img} custom={yon}
-              variants={{ gir: (y: number) => ({ opacity: 0, x: 90 * y, scale: 0.97 }), dur: { opacity: 1, x: 0, scale: 1 }, cik: (y: number) => ({ opacity: 0, x: -90 * y, scale: 0.97 }) }}
+              variants={{ gir: (y: number) => yanda(90 * y), dur: { opacity: 1, x: 0, scale: 1 }, cik: (y: number) => yanda(-90 * y) }}
               initial="gir" animate="dur" exit="cik" transition={{ duration: 0.5, ease: YUMUSAK }}
               drag={cok ? "x" : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.35}
               onDragEnd={(_, b) => { if (Math.abs(b.offset.x) > 70 || Math.abs(b.velocity.x) > 500) kaydir(b.offset.x < 0 ? 1 : -1); }}
@@ -57,7 +59,7 @@ function Isik({ liste, sira, git, kapat }: { liste: Is[]; sira: number; git: (n:
 }
 
 export function Galeri() {
-  const [kat, setKat] = useState<Kategori>("hepsi"), [acik, setAcik] = useState<number | null>(null), [ilk, setIlk] = useState(true);
+  const [kat, setKat] = useState<Kategori>("hepsi"), [acik, setAcik] = useState<number | null>(null), [ilk, setIlk] = useState(true), az = useAzHareket();
   const liste = kat === "hepsi" ? ISLER : ISLER.filter((i) => i.kat === kat);
   return (
     <section id="calismalar" aria-labelledby="cal-b" className="bolum border-t border-krem/15">
@@ -80,7 +82,7 @@ export function Galeri() {
             {liste.map((is, i) => (
               <motion.li
                 key={is.img} layout className={is.h > is.w ? "row-span-2" : ""}
-                initial={ilk ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
+                initial={ilk ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, ...(!az && { scale: 0.9 }), transition: { duration: 0.25 } }}
                 transition={{ duration: 0.55, ease: YUMUSAK }}
               >
                 <button type="button" onClick={() => setAcik(i)} aria-label={`${is.ad}, büyüt`} className="group relative block size-full overflow-hidden rounded-[2px] bg-kahve text-left">
