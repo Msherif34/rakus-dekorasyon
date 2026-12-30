@@ -1,6 +1,6 @@
-:HL["/rakus-dekorasyon/_next/static/chunks/1wrju7u_mgbug.css","style"]
+:HL["/rakus-dekorasyon/_next/static/chunks/1aw3uas_2bgr6.css","style"]
 :HL["/rakus-dekorasyon/_next/static/media/6ebe0aef87bfe15f-s.p.1zjat_zsa1d11.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/rakus-dekorasyon/_next/static/media/7309d5682ef03964-s.p.0z0hpjmp_9hhf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"takip","h":96,"c":"$Q2"}]]
-0:{"b":"jKrUIXq8i0xwNpLUyFb_Y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"t8ETKtIJVeKUaHHGT8BC2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
