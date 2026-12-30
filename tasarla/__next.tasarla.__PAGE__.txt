@@ -1,0 +1,63 @@
+1:"$Sreact.fragment"
+2:"/rakus-dekorasyon/_next/static/chunks/3lbt85qt5v024.js"
+3:I[3223,["$2"],"Kabuk"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/rakus-dekorasyon/_next/static/chunks/2fx2igvea5po4.js"
+7:"/rakus-dekorasyon/_next/static/chunks/3uz614hqnj_4d.js"
+8:"/rakus-dekorasyon/_next/static/chunks/04je07c9a2md2.js"
+9:"/rakus-dekorasyon/_next/static/chunks/1ui7htx8ayhkm.js"
+a:I[84812,["$2","$6","$7","$8","$9"],"UstMenu"]
+b:I[22016,["$2","$6","$7","$8","$9"],""]
+c:I[84812,["$2","$6","$7","$8","$9"],"Marka"]
+13:I[81161,["$2","$6","$7","$8","$9"],"Tasarla"]
+1f:"ViewportBoundary"
+20:I[97367,["$2"],"$1f"]
+21:"MetadataBoundary"
+22:I[97367,["$2"],"$21"]
+23:"$Sreact.suspense"
+:HL["/rakus-dekorasyon/_next/static/chunks/1wrju7u_mgbug.css","style"]
+e:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$La",null,{"sayfa":"tasarla"}],["$","main",null,{"id":"icerik","tabIndex":-1,"className":"cita-cam pt-[4.5rem]","children":["$","$L13",null,{}]}],["$","footer",null,{"data-wa-gizle":true,"className":"relative border-t border-krem/15","children":["$","div",null,{"className":"sar grid gap-10 pb-14 pt-14 md:grid-cols-[1fr_auto]","children":[["$","div",null,{"children":[["$","$Lc",null,{"className":"[&>span:first-child]:text-[2.5rem]"}],["$","p",null,{"className":"mt-5 max-w-[36ch] text-kum","children":"İmalatlarımız istenilen ölçüde ve tasarımda yapılmaktadır."}]]}],["$","nav",null,{"aria-label":"Alt menü","className":"grid grid-cols-2 gap-x-10 md:justify-items-start","children":[["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#hizmetler","children":"Hizmetler"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#calismalar","children":"Çalışmalarımız"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#surec","children":"Nasıl çalışıyoruz"}],"$L14","$L15","$L16","$L17"]}],"$L18"]}]}]],["$L19","$L1a","$L1b","$L1c"],"$L1d"]}],"p":"$@1e","v":null,"s":"$e"}}]]
+f:[["children",{"s":"tasarla","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/rakus-dekorasyon/_next/static/chunks/1wrju7u_mgbug.css","precedence":"next"}],["$","script","script-0",{"src":"/rakus-dekorasyon/_next/static/chunks/3lbt85qt5v024.js","async":true}]],["$","html",null,{"lang":"tr","className":"tT3MEG_variable antialiased","children":["$","body",null,{"children":[["$","a",null,{"href":"#icerik","className":"fixed left-4 top-0 z-50 -translate-y-full bg-isik px-4 py-3 font-semibold text-gece focus:translate-y-4","children":"İçeriğe geç"}],["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","$La",null,{"sayfa":"yok"}],["$","main",null,{"id":"icerik","tabIndex":-1,"className":"cita relative","children":[["$","div",null,{"aria-hidden":true,"className":"absolute inset-0 bg-[radial-gradient(60%_70%_at_85%_60%,rgb(255_160_60/0.3),transparent_75%)]"}],["$","div",null,{"className":"sar relative flex min-h-[80svh] flex-col items-start justify-center pt-20","children":[["$","h1",null,{"className":"text-[clamp(2.5rem,1.4rem+4vw,4.5rem)]","children":"Bu sayfa ölçüye uymadı."}],["$","p",null,{"className":"mt-5 text-kum","children":"Aradığınız sayfa yok ya da taşındı."}],["$","$Lb",null,{"href":"/","className":"dugme mt-8","children":"Ana sayfaya dön"}]]}]]}],["$","footer",null,{"data-wa-gizle":true,"className":"relative border-t border-krem/15","children":["$","div",null,{"className":"sar grid gap-10 pb-14 pt-14 md:grid-cols-[1fr_auto]","children":[["$","div",null,{"children":[["$","$Lc",null,{"className":"[&>span:first-child]:text-[2.5rem]"}],["$","p",null,{"className":"mt-5 max-w-[36ch] text-kum","children":"İmalatlarımız istenilen ölçüde ve tasarımda yapılmaktadır."}]]}],["$","nav",null,{"aria-label":"Alt menü","className":"grid grid-cols-2 gap-x-10 md:justify-items-start","children":[["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#hizmetler","children":"Hizmetler"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#calismalar","children":"Çalışmalarımız"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#surec","children":"Nasıl çalışıyoruz"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/tasarla","children":"Dolabını tasarla"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/takip","children":"Sipariş takibi"}],["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#sss","children":"Sık sorulanlar"}],["$","a",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"https://www.instagram.com/rakusdekorasyon/","target":"_blank","rel":"noopener","children":"Instagram"}]]}],["$","p",null,{"className":"max-w-[80ch] border-t border-krem/15 pt-6 text-[0.9375rem] text-kum md:col-span-2","children":"Bu site bir tasarım önerisidir. Fotoğraflar temsilidir (Unsplash); köşeli parantezli ve noktalı altı çizili bilgiler yer tutucudur."}]]}]}]],[]]}]}]]}]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[null,["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#1a110b"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$23",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Dolabını tasarla | Rakus Dekorasyon"}],["$","meta","1",{"name":"description","content":"Gardırop, mutfak, TV ünitesi ya da vestiyer: ölçülerinizi girin, dolabınızı üç boyutlu görün, tahmini tutarı öğrenin ve WhatsApp’tan teklif isteyin."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://msherif34.github.io/rakus-dekorasyon/tasarla/"}],["$","meta","4",{"property":"og:title","content":"Rakus Dekorasyon | Ölçüye özel TV ünitesi, mutfak, gardırop"}],["$","meta","5",{"property":"og:description","content":"TV ünitesi, duvar paneli, mutfak, gardırop, ofis mobilyası, vitrin, merdiven ve özel tasarım. İstediğiniz ölçüde, istediğiniz tasarımda imalat."}],"$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34"]}]}],null]}],"$L35"]}],"p":"$@36","v":null,"s":"$e"}},"u":"$@37","b":"jKrUIXq8i0xwNpLUyFb_Y"}
+38:I[97367,["$2"],"OutletBoundary"]
+3a:I[27201,["$2"],"IconMark"]
+14:["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/tasarla","children":"Dolabını tasarla"}]
+15:["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/takip","children":"Sipariş takibi"}]
+16:["$","$Lb",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"/#sss","children":"Sık sorulanlar"}]
+17:["$","a",null,{"className":"inline-flex min-h-11 items-center hover:underline","href":"https://www.instagram.com/rakusdekorasyon/","target":"_blank","rel":"noopener","children":"Instagram"}]
+18:["$","p",null,{"className":"max-w-[80ch] border-t border-krem/15 pt-6 text-[0.9375rem] text-kum md:col-span-2","children":"Bu site bir tasarım önerisidir. Fotoğraflar temsilidir (Unsplash); köşeli parantezli ve noktalı altı çizili bilgiler yer tutucudur."}]
+19:["$","script","script-0",{"src":"/rakus-dekorasyon/_next/static/chunks/2fx2igvea5po4.js","async":true}]
+1a:["$","script","script-1",{"src":"/rakus-dekorasyon/_next/static/chunks/3uz614hqnj_4d.js","async":true}]
+1b:["$","script","script-2",{"src":"/rakus-dekorasyon/_next/static/chunks/04je07c9a2md2.js","async":true}]
+1c:["$","script","script-3",{"src":"/rakus-dekorasyon/_next/static/chunks/1ui7htx8ayhkm.js","async":true}]
+1d:["$","$L38",null,{"children":["$","$23",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+24:["$","meta","6",{"property":"og:url","content":"https://msherif34.github.io/rakus-dekorasyon/tasarla/"}]
+25:["$","meta","7",{"property":"og:site_name","content":"Rakus Dekorasyon"}]
+26:["$","meta","8",{"property":"og:locale","content":"tr_TR"}]
+27:["$","meta","9",{"property":"og:image","content":"https://msherif34.github.io/rakus-dekorasyon/og.jpg"}]
+28:["$","meta","10",{"property":"og:image:width","content":"1200"}]
+29:["$","meta","11",{"property":"og:image:height","content":"630"}]
+2a:["$","meta","12",{"property":"og:image:alt","content":"Ölçüye göre çizilen, LED ışıklı ceviz gardırop"}]
+2b:["$","meta","13",{"property":"og:type","content":"website"}]
+2c:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+2d:["$","meta","15",{"name":"twitter:title","content":"Rakus Dekorasyon | Ölçüye özel TV ünitesi, mutfak, gardırop"}]
+2e:["$","meta","16",{"name":"twitter:description","content":"TV ünitesi, duvar paneli, mutfak, gardırop, ofis mobilyası, vitrin, merdiven ve özel tasarım. İstediğiniz ölçüde, istediğiniz tasarımda imalat."}]
+2f:["$","meta","17",{"name":"twitter:image","content":"https://msherif34.github.io/rakus-dekorasyon/og.jpg"}]
+30:["$","meta","18",{"name":"twitter:image:alt","content":"Ölçüye göre çizilen, LED ışıklı ceviz gardırop"}]
+31:["$","meta","19",{"name":"twitter:image:width","content":"1200"}]
+32:["$","meta","20",{"name":"twitter:image:height","content":"630"}]
+33:["$","link","21",{"rel":"icon","href":"/rakus-dekorasyon/icon.svg?icon.01-xbljzeb0p1.svg","sizes":"any","type":"image/svg+xml"}]
+34:["$","$L3a","22",{}]
+35:["$","meta",null,{"name":"next-size-adjust","content":""}]
+e:300
+39:null
+37:true
+e:C
+10:"$undefined"
+d:"$undefined"
+36:"$undefined"
+1e:"$undefined"
